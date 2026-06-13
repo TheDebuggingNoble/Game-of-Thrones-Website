@@ -1,0 +1,13 @@
+# OS cruft
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# raw, unprocessed source images live only locally —
+# the cleaned/cropped versions used by the site live under assets/
+/*.webp
+/*.jpg
+/*.jpeg
+/*.avif
+/*.png
+/*.gif

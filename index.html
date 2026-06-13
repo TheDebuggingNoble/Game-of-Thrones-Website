@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-realm="fire">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Game of Thrones — Iron Throne</title>
+<meta name="description" content="A cinematic journey through Westeros — the Great Houses, their words, and the Iron Throne." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ====================== PRELOADER ====================== -->
+<div class="preloader" id="preloader">
+  <div class="preloader__rune">
+    <svg viewBox="0 0 100 100" class="rune-ring" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" />
+    </svg>
+    <svg viewBox="0 0 100 100" class="rune-ring rune-ring--inner" aria-hidden="true">
+      <circle cx="50" cy="50" r="34" />
+    </svg>
+    <div class="preloader__crown">✷</div>
+  </div>
+  <div class="preloader__words" id="preWords">Winter Is Coming</div>
+  <div class="preloader__bar"><span id="preBar"></span></div>
+  <div class="preloader__hint">Forging the realm…</div>
+</div>
+
+<!-- ====================== CUSTOM CURSOR ====================== -->
+<div class="cursor" id="cursor"><span></span></div>
+
+<!-- ====================== SCROLL PROGRESS ====================== -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ====================== PARTICLE CANVAS ====================== -->
+<canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- ====================== NAV ====================== -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__brand" data-magnetic>
+    <span class="nav__sigil">✷</span>
+    <span class="nav__name">Iron&nbsp;Throne</span>
+  </a>
+  <nav class="nav__links">
+    <a href="#houses" data-magnetic>Houses</a>
+    <a href="#cast" data-magnetic>Cast</a>
+    <a href="#throne" data-magnetic>The Throne</a>
+    <a href="#words" data-magnetic>Words</a>
+    <a href="#map" data-magnetic>Realm</a>
+  </nav>
+  <button class="realm-toggle" id="realmToggle" aria-label="Toggle Fire and Ice">
+    <span class="realm-toggle__track">
+      <span class="realm-toggle__thumb"></span>
+      <span class="realm-toggle__ice">❄</span>
+      <span class="realm-toggle__fire">🔥</span>
+    </span>
+  </button>
+</header>
+
+<main id="top">
+
+<!-- ====================== HERO ====================== -->
+<section class="hero" id="hero">
+  <div class="hero__bg" id="heroBg">
+    <img src="assets/hero.webp" alt="The Iron Throne in the great hall, flanked by the banners of House Targaryen" />
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="hero__rays" aria-hidden="true"></div>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow">A Song of Ice &amp; Fire</p>
+    <h1 class="hero__title">
+      <span class="line"><span class="word" data-split>GAME</span></span>
+      <span class="line"><span class="word word--of" data-split>OF</span></span>
+      <span class="line"><span class="word word--thrones" data-split>THRONES</span></span>
+    </h1>
+    <p class="hero__sub reveal">When you play the game of thrones, you win or you die. There is no middle ground.</p>
+    <div class="hero__cta reveal">
+      <a href="#houses" class="btn btn--primary" data-magnetic>Enter the Realm</a>
+      <a href="#throne" class="btn btn--ghost" data-magnetic>Behold the Throne</a>
+    </div>
+  </div>
+
+  <div class="hero__scrollcue">
+    <span>Scroll</span>
+    <div class="hero__scrollline"></div>
+  </div>
+</section>
+
+<!-- ====================== MARQUEE ====================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" id="marquee">
+    <span>Winter Is Coming ✷ Fire and Blood ✷ Hear Me Roar ✷ Ours Is the Fury ✷ We Do Not Sow ✷ Growing Strong ✷ As High as Honour ✷ Family, Duty, Honour ✷ Here We Stand ✷ </span>
+    <span>Winter Is Coming ✷ Fire and Blood ✷ Hear Me Roar ✷ Ours Is the Fury ✷ We Do Not Sow ✷ Growing Strong ✷ As High as Honour ✷ Family, Duty, Honour ✷ Here We Stand ✷ </span>
+  </div>
+</div>
+
+<!-- ====================== INTRO ====================== -->
+<section class="intro">
+  <h2 class="intro__big">
+    <span class="reveal-line"><span>Nine noble houses.</span></span>
+    <span class="reveal-line"><span>One Iron Throne.</span></span>
+    <span class="reveal-line"><span>A realm that remembers.</span></span>
+  </h2>
+  <p class="intro__lede reveal">From the frozen Wall to the burning sands of Dorne, the Seven Kingdoms are bound by oaths, broken by ambition, and ruled by the throne forged from a thousand surrendered swords.</p>
+</section>
+
+<!-- ====================== WORDS BAND (sigil strip) ====================== -->
+<section class="band" id="wordsband">
+  <p class="band__label reveal">The words that bind them</p>
+  <figure class="band__strip reveal">
+    <img src="assets/words_strip.jpg" alt="The words and sigils of nine houses — Arryn, Baratheon, Greyjoy, Lannister, Stark, Targaryen, Tully, Martell, Tyrell" />
+    <span class="band__sheen"></span>
+  </figure>
+</section>
+
+<!-- ====================== GREAT HOUSES ====================== -->
+<section class="houses" id="houses">
+  <div class="houses__bg" aria-hidden="true"></div>
+  <div class="section-head">
+    <p class="section-head__kick reveal">Sworn &amp; Sundered</p>
+    <h2 class="section-head__title reveal">The Great Houses</h2>
+    <p class="section-head__note reveal">Hover to feel their banner stir. Choose one to learn its words, its seat, and its legend.</p>
+  </div>
+
+  <div class="house-grid" id="houseGrid"><!-- cards injected by JS --></div>
+</section>
+
+<!-- ====================== HOUSE DETAIL MODAL ====================== -->
+<div class="house-modal" id="houseModal" aria-hidden="true">
+  <div class="house-modal__backdrop" data-close></div>
+  <div class="house-modal__panel" role="dialog" aria-modal="true">
+    <button class="house-modal__close" data-close aria-label="Close">✕</button>
+    <div class="house-modal__banner"><img id="modalImg" src="" alt="" /></div>
+    <div class="house-modal__body">
+      <p class="house-modal__seat" id="modalSeat"></p>
+      <h3 class="house-modal__name" id="modalName"></h3>
+      <p class="house-modal__words" id="modalWords"></p>
+      <p class="house-modal__desc" id="modalDesc"></p>
+      <ul class="house-modal__facts" id="modalFacts"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== CHARACTERS OF THE REALM ====================== -->
+<section class="cast" id="cast">
+  <div class="section-head">
+    <p class="section-head__kick reveal">Faces of the realm</p>
+    <h2 class="section-head__title reveal">Those Who Play</h2>
+    <p class="section-head__note reveal">Heroes, killers, and the betrayed — bound to their houses, undone by their choices.</p>
+  </div>
+
+  <div class="cast-grid">
+    <article class="cast-card reveal" data-tilt style="--c:#9aa6b2">
+      <div class="cast-card__img"><img src="assets/characters/jon.webp" alt="Jon Snow, the White Wolf" loading="lazy" /></div>
+      <div class="cast-card__house">Stark</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">The White Wolf</p>
+        <h3 class="cast-card__name">Jon Snow</h3>
+        <p class="cast-card__quote">“The Night King is coming. The dead don't stop.”</p>
+        <p class="cast-card__bio">Bastard of Winterfell, sworn brother of the Night's Watch, and King in the North. Raised among wolves, tempered beyond the Wall.</p>
+      </div>
+    </article>
+
+    <article class="cast-card reveal" data-tilt style="--c:#d8a23a">
+      <div class="cast-card__img"><img src="assets/characters/jaime.webp" alt="Jaime Lannister, the Kingslayer" loading="lazy" /></div>
+      <div class="cast-card__house">Lannister</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">The Kingslayer</p>
+        <h3 class="cast-card__name">Jaime Lannister</h3>
+        <p class="cast-card__quote">“The things I do for love.”</p>
+        <p class="cast-card__bio">Golden son of Casterly Rock and finest sword in the realm — burdened by the oath he broke and the cause he chose.</p>
+      </div>
+    </article>
+
+    <article class="cast-card reveal" data-tilt style="--c:#5b8fb0">
+      <div class="cast-card__img"><img src="assets/characters/brienne.jpg" alt="Brienne of Tarth, the Maid of Tarth" loading="lazy" /></div>
+      <div class="cast-card__house">Tarth</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">The Maid of Tarth</p>
+        <h3 class="cast-card__name">Brienne of Tarth</h3>
+        <p class="cast-card__quote">“I've knocked men like you into the dust all my life.”</p>
+        <p class="cast-card__bio">A highborn warrior taller and truer than most knights. She kept her oaths when vows meant nothing — and became the first woman knighted in the Seven Kingdoms.</p>
+      </div>
+    </article>
+
+    <article class="cast-card reveal" data-tilt style="--c:#c9682a">
+      <div class="cast-card__img"><img src="assets/characters/hound.jpg" alt="Sandor Clegane, the Hound" loading="lazy" /></div>
+      <div class="cast-card__house">Clegane</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">The Hound</p>
+        <h3 class="cast-card__name">Sandor Clegane</h3>
+        <p class="cast-card__quote">“A man's got to have a code.”</p>
+        <p class="cast-card__bio">Scarred by his brother's fire and the king's cruelty. A brutal blade who hid, beneath the snarl, a stubborn flicker of mercy.</p>
+      </div>
+    </article>
+
+    <article class="cast-card reveal" data-tilt style="--c:#5f7a4e">
+      <div class="cast-card__img"><img src="assets/characters/jorah.jpg" alt="Ser Jorah Mormont, the exiled knight" loading="lazy" /></div>
+      <div class="cast-card__house">Mormont</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">The Exiled Bear</p>
+        <h3 class="cast-card__name">Jorah Mormont</h3>
+        <p class="cast-card__quote">“All I ever wanted was to serve you.”</p>
+        <p class="cast-card__bio">Heir to Bear Island, exiled in disgrace and redeemed by devotion. He crossed the world and braved greyscale itself to guard the queen he loved.</p>
+      </div>
+    </article>
+
+    <article class="cast-card reveal" data-tilt style="--c:#a98b4e">
+      <div class="cast-card__img"><img src="assets/characters/bronn.jpg" alt="Bronn, the sellsword" loading="lazy" /></div>
+      <div class="cast-card__house">Sellsword</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">The Sellsword</p>
+        <h3 class="cast-card__name">Bronn</h3>
+        <p class="cast-card__quote">“I never said I was a hero.”</p>
+        <p class="cast-card__bio">A cutthroat out of nowhere who fought his way up with blade and wit. Loyal first to coin — until enough of it made a lowborn killer into a lord.</p>
+      </div>
+    </article>
+
+    <article class="cast-card reveal" data-tilt style="--c:#9b86a8">
+      <div class="cast-card__img"><img src="assets/characters/varys.jpg" alt="Varys, the Spider, Master of Whisperers" loading="lazy" /></div>
+      <div class="cast-card__house">The Spider</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">Master of Whisperers</p>
+        <h3 class="cast-card__name">Varys</h3>
+        <p class="cast-card__quote">“Power resides where men believe it resides.”</p>
+        <p class="cast-card__bio">A eunuch born a slave in Lys, risen through a web of whispering 'little birds.' He serves no king and no coin — only, he insists, the realm.</p>
+      </div>
+    </article>
+
+    <article class="cast-card reveal" data-tilt style="--c:#5f8a93">
+      <div class="cast-card__img"><img src="assets/characters/baelish.jpg" alt="Petyr Baelish, Littlefinger" loading="lazy" /></div>
+      <div class="cast-card__house">Baelish</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">Littlefinger</p>
+        <h3 class="cast-card__name">Petyr Baelish</h3>
+        <p class="cast-card__quote">“Chaos isn't a pit. Chaos is a ladder.”</p>
+        <p class="cast-card__bio">A minor lord of the smallest holding who climbed on lies, brothels, and patient betrayal — coveting a throne he was never owed, and the women who stood near it.</p>
+      </div>
+    </article>
+
+    <article class="cast-card reveal" data-tilt style="--c:#c0c8d0">
+      <div class="cast-card__img"><img src="assets/characters/barristan.jpg" alt="Ser Barristan Selmy, Barristan the Bold" loading="lazy" /></div>
+      <div class="cast-card__house">Selmy</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">Barristan the Bold</p>
+        <h3 class="cast-card__name">Barristan Selmy</h3>
+        <p class="cast-card__quote">“I am a knight. I shall die a knight.”</p>
+        <p class="cast-card__bio">Lord Commander of the Kingsguard who served from Aerys to Robert. Cast aside in old age, he sailed east to guard a Targaryen once more — and fell with steel in hand.</p>
+      </div>
+    </article>
+
+    <article class="cast-card reveal" data-tilt style="--c:#b3a3d4">
+      <div class="cast-card__img"><img src="assets/characters/arthur.jpg" alt="Ser Arthur Dayne, the Sword of the Morning" loading="lazy" /></div>
+      <div class="cast-card__house">Dayne</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">Sword of the Morning</p>
+        <h3 class="cast-card__name">Arthur Dayne</h3>
+        <p class="cast-card__quote">“And now it begins.”</p>
+        <p class="cast-card__bio">The finest knight the realm ever knew, bearer of the pale greatsword Dawn. A Kingsguard of flawless honour who made his last stand at the Tower of Joy.</p>
+      </div>
+    </article>
+
+    <article class="cast-card reveal" data-tilt style="--c:#4e8a7b">
+      <div class="cast-card__img"><img src="assets/characters/davos.jpg" alt="Ser Davos Seaworth, the Onion Knight" loading="lazy" /></div>
+      <div class="cast-card__house">Seaworth</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">The Onion Knight</p>
+        <h3 class="cast-card__name">Davos Seaworth</h3>
+        <p class="cast-card__quote">“A king who burns his own people is no king of mine.”</p>
+        <p class="cast-card__bio">A lowborn smuggler knighted for running onions to a starving castle — and shortened a fingerbone for every crime. The most honest man in any king's service.</p>
+      </div>
+    </article>
+
+    <article class="cast-card reveal" data-tilt style="--c:#8a9a5b">
+      <div class="cast-card__img"><img src="assets/characters/duncan.jpg" alt="Ser Duncan the Tall, the hedge knight" loading="lazy" /></div>
+      <div class="cast-card__house">Hedge Knight</div>
+      <div class="cast-card__body">
+        <p class="cast-card__role">Ser Duncan the Tall</p>
+        <h3 class="cast-card__name">Duncan</h3>
+        <p class="cast-card__quote">“A hedge knight is the truest kind of knight.”</p>
+        <p class="cast-card__bio">From the gutters of Flea Bottom, 'Dunk' rose to Lord Commander of the Kingsguard. With his squire — a hidden prince called Egg — he proved knighthood is earned in deeds, not blood.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ====================== THE IRON THRONE FEATURE ====================== -->
+<section class="throne" id="throne">
+  <div class="throne__inner">
+    <div class="throne__text">
+      <p class="throne__kick reveal">A thousand blades, one seat</p>
+      <h2 class="throne__title reveal">The Iron Throne</h2>
+      <p class="throne__para reveal">Aegon the Conqueror would not sit a seat his enemies could be comfortable in. With the fire of Balerion the Black Dread, he melted the swords of his fallen foes and beat them into a monstrous chair of barbs and edges.</p>
+      <p class="throne__para reveal">It is no comfortable throne — and that, Aegon believed, is as it should be. <em>A king should never sit easy.</em></p>
+      <div class="throne__stats reveal" id="throneStats">
+        <div><strong data-count="1000">0</strong><span>Surrendered swords</span></div>
+        <div><strong data-count="7">0</strong><span>Kingdoms united</span></div>
+        <div><strong data-count="300">0</strong><span>Years of rule</span></div>
+      </div>
+    </div>
+
+    <div class="throne__visuals">
+      <figure class="throne__art throne__art--paint" id="throneArt">
+        <img src="assets/throne_art.webp" alt="The colossal Iron Throne of a thousand blades, a king dwarfed before petitioners" />
+        <figcaption>As the books tell it — a mountain of melted swords.</figcaption>
+      </figure>
+      <figure class="throne__art throne__art--type reveal">
+        <img src="assets/iron_throne_ref.webp" alt="The Iron Throne formed from the iconic words of the realm" />
+        <figcaption>Forged from the words of the realm.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== WORDS / QUOTES ====================== -->
+<section class="words" id="words">
+  <div class="words__bg" id="wordsBg"><img src="assets/iron_throne.webp" alt="" aria-hidden="true" /></div>
+  <div class="words__scrim"></div>
+  <div class="words__quote" id="quoteBox">
+    <span class="words__mark">“</span>
+    <blockquote id="quoteText">When you play the game of thrones, you win or you die.</blockquote>
+    <cite id="quoteAuthor">— Cersei Lannister</cite>
+  </div>
+  <div class="words__dots" id="quoteDots"></div>
+</section>
+
+<!-- ====================== REALM / MAP ====================== -->
+<section class="realm-map" id="map">
+  <div class="section-head">
+    <p class="section-head__kick reveal">From the Wall to the Sea</p>
+    <h2 class="section-head__title reveal">The Seven Kingdoms</h2>
+  </div>
+  <div class="realm-grid">
+    <article class="realm-card reveal" data-tilt>
+      <h3>The North</h3>
+      <p>Half the realm, vast and cold. Ruled from Winterfell by House Stark, where the old gods watch from the weirwoods.</p>
+      <span class="realm-card__house">Stark</span>
+    </article>
+    <article class="realm-card reveal" data-tilt>
+      <h3>The Westerlands</h3>
+      <p>Hills veined with gold. House Lannister mines the wealth that buys armies and pays every debt.</p>
+      <span class="realm-card__house">Lannister</span>
+    </article>
+    <article class="realm-card reveal" data-tilt>
+      <h3>The Crownlands</h3>
+      <p>King's Landing and Dragonstone — the seat of power, claimed in fire and blood by House Targaryen.</p>
+      <span class="realm-card__house">Targaryen</span>
+    </article>
+    <article class="realm-card reveal" data-tilt>
+      <h3>The Stormlands</h3>
+      <p>Battered by the Narrow Sea's tempests. House Baratheon holds Storm's End against every fury.</p>
+      <span class="realm-card__house">Baratheon</span>
+    </article>
+    <article class="realm-card reveal" data-tilt>
+      <h3>The Reach</h3>
+      <p>Fertile and flowering. House Tyrell grows strong at Highgarden, feeding the realm from its golden fields.</p>
+      <span class="realm-card__house">Tyrell</span>
+    </article>
+    <article class="realm-card reveal" data-tilt>
+      <h3>The Iron Islands</h3>
+      <p>Hard, drowned, and proud. House Greyjoy pays the iron price, for they do not sow.</p>
+      <span class="realm-card__house">Greyjoy</span>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- ====================== FOOTER ====================== -->
+<footer class="footer">
+  <div class="footer__sigil">✷</div>
+  <p class="footer__valar"><span id="valar">Valar Morghulis</span></p>
+  <p class="footer__sub">All men must die — all men must serve.</p>
+  <p class="footer__credit">A fan tribute to <em>Game of Thrones</em>. Crafted with banners, blades &amp; embers.</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
